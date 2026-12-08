@@ -75,7 +75,7 @@ main{max-width:1100px;margin:-44px auto 0;padding:0 max(4vw,16px)}
 .chip.penting{background:var(--alert);color:#fff}.chip.duty{background:var(--red2);color:light-dark(#fff,#0f1a2e)}.chip.sby{background:light-dark(#d7f1ee,#163b39);color:light-dark(#00625d,#7fe0d8)}.chip.amaran{background:var(--amber);color:#fff}.chip.info{background:var(--teal);color:#fff}
 .newbar{display:flex;gap:10px;align-items:center;background:light-dark(#e6f4f2,#123330);color:light-dark(#00534e,#8fe3da);border:1px solid light-dark(#b9e3de,#1f5a55);box-shadow:inset 4px 0 0 var(--teal);border-radius:14px;padding:12px 16px;margin-bottom:12px;text-decoration:none}
 .notif h3{font-size:18px;margin:0 0 4px}.notif p{margin:0 0 10px}.notif.on{border-color:var(--teal)}
-.ann .isi p{margin:4px 0}.ann .isi ul{margin:6px 0;padding-left:20px}.ann .isi li{margin:3px 0}
+.ann .isi p,#mbody .isi p{margin:4px 0}.ann .isi ul,#mbody .isi ul{margin:6px 0;padding-left:20px}.ann .isi li,#mbody .isi li{margin:3px 0}#mbody .isi{margin:4px 0 10px;line-height:1.5}
 .btn.wa{background:#25D366;border-color:#25D366;color:#fff}
 .ann .annimg{display:block;width:100%;max-width:480px;height:auto;border-radius:10px;margin:10px 0 6px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
 h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
@@ -1792,7 +1792,7 @@ const pushCard=()=>{if(!D.info.onesignalAppId)return '';
  return on?`<section class="card notif on"><h3>🔔 Notifikasi aktif</h3><p class="mute">Anda akan menerima notifikasi apabila jadual atau pengumuman baharu dikeluarkan.</p></section>`:`<section class="card notif"><h3>Terima notifikasi jadual baharu</h3><p class="mute">Dapatkan makluman terus ke telefon apabila jadual felo atau pengumuman penting dikeluarkan.</p><button class="btn pri" id="pushOn">Hidupkan notifikasi</button></section>`};
 document.addEventListener('click',async e=>{if(e.target.id!=='pushOn'||!OS)return;try{await OS.Notifications.requestPermission();if(OS.Notifications.permission)await OS.User.PushSubscription.optIn();render();toast(OS.Notifications.permission?'Notifikasi dihidupkan':'Notifikasi tidak dibenarkan')}catch(err){toast('Tidak dapat menghidupkan notifikasi')}});
 function popup(){if(location.hash==='#admin'||!$('#pilih').hidden)return;const t=ymd(today());const p=D.pengumuman.find(a=>a.tahap==='penting'&&annEnd(a)>=t);if(!p||store.get('lihat_'+p.id))return;
- $('#mbody').innerHTML=`<span class="chip penting">Pengumuman penting</span><h2 id="mt" style="font-size:24px;margin:10px 0 8px">${esc(p.tajuk)}</h2>${p.gambar?`<img src="${esc(p.gambar)}" alt="${esc(p.tajuk)}" style="width:100%;border-radius:10px;display:block;margin-bottom:10px" onerror="this.remove()">`:''}<p>${esc(p.isi)}</p><p class="mute">${fmt(p.tarikh)}</p><button class="btn pri" id="mok">Saya faham</button>`;
+ $('#mbody').innerHTML=`<span class="chip penting">Pengumuman penting</span><h2 id="mt" style="font-size:24px;margin:10px 0 8px">${esc(p.tajuk)}</h2>${p.gambar?`<img src="${esc(p.gambar)}" alt="${esc(p.tajuk)}" style="width:100%;border-radius:10px;display:block;margin-bottom:10px" onerror="this.remove()">`:''}<div class="isi">${annMd(p.isi)}</div><p class="mute">${fmt(p.tarikh)}</p><button class="btn pri" id="mok">Saya faham</button>`;
  $('#modal').classList.add('open');const c=()=>{store.set('lihat_'+p.id,'1');$('#modal').classList.remove('open')};$('#mok').onclick=c;$('#mok').focus();$('#modal').onclick=e=>{if(e.target.id==='modal')c()};document.addEventListener('keydown',e=>{if(e.key==='Escape')c()},{once:true})}
 document.addEventListener('click',e=>{const p=e.target.closest('#calbox button.pill[data-fid]');if(!p)return;const f=F(p.dataset.fid);if(!f)return;
  const role=p.dataset.j==='1'?'Felo standby':'Felo duty',dt=p.dataset.ds?new Date(p.dataset.ds+'T00:00'):null,tel=(f.telefon||'').trim();
@@ -1815,7 +1815,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-08b';
+const APPV='2026-12-08c';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
