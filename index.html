@@ -1708,7 +1708,7 @@ V.pulang=()=>`<section class="card"><div class="ttl"><h2>Borang pulang bermalam 
  <p class="note">Dilarang menggunakan waktu pulang bermalam sebagai waktu outing. Jika ada program kolej, pelajar tidak dibenarkan pulang bermalam.</p></section>`;
 V.harian=()=>`<section class="card"><div class="ttl"><h2>Jadual harian asrama</h2><span class="mute">Hari kuliah</span></div><div class="list">${D.harian.map(h=>`<div class="row"><time>${esc(h.masa)}</time><div>${esc(h.aktiviti)}</div></div>`).join('')}</div>${contoh()}</section>`;
 V.faq=()=>`<section class="card"><div class="ttl"><h2>Soalan lazim</h2></div>${D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p style="margin-top:0">${esc(f.j)}</p></details>`).join('')}</section>`;
-V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2><a class="btn sm" href="#pilih">Tukar pengguna</a></div><div class="quick">${[['aduan','Aduan kerosakan','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['https://mara.my/kpmacademiccalendar','Kalendar akademik KPM','cal'],['faq','Soalan lazim','help'],['admin','Kemas kini (Felo)','door']].map(([h,l,i])=>/^https:/.test(h)?`<a href="${h}" target="_blank" rel="noopener">${svg(i)}${l}</a>`:`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
+V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2><a class="btn sm" href="#pilih">Tukar pengguna</a></div><div class="quick">${[['aduan','Aduan kerosakan','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['https://mara.my/kpmacademiccalendar','Kalendar akademik KPM','cal'],['https://smp.hiedumara.com/','Sistem Maklumat Pelajar (SMP)','book'],['faq','Soalan lazim','help'],['admin','Kemas kini (Felo)','door']].map(([h,l,i])=>/^https:/.test(h)?`<a href="${h}" target="_blank" rel="noopener">${svg(i)}${l}</a>`:`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
  <p class="note">Kemas kini terakhir: ${fmt(D.info.kemaskini)}</p></section>`;
 
 /* ---------- Admin ---------- */
@@ -1811,7 +1811,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-04a';
+const APPV='2026-12-08a';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
