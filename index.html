@@ -76,6 +76,7 @@ main{max-width:1100px;margin:-44px auto 0;padding:0 max(4vw,16px)}
 .newbar{display:flex;gap:10px;align-items:center;background:light-dark(#e6f4f2,#123330);color:light-dark(#00534e,#8fe3da);border:1px solid light-dark(#b9e3de,#1f5a55);box-shadow:inset 4px 0 0 var(--teal);border-radius:14px;padding:12px 16px;margin-bottom:12px;text-decoration:none}
 .notif h3{font-size:18px;margin:0 0 4px}.notif p{margin:0 0 10px}.notif.on{border-color:var(--teal)}
 .ann .isi p{margin:4px 0}.ann .isi ul{margin:6px 0;padding-left:20px}.ann .isi li{margin:3px 0}
+.btn.wa{background:#25D366;border-color:#25D366;color:#fff}
 .ann .annimg{display:block;width:100%;max-width:480px;height:auto;border-radius:10px;margin:10px 0 6px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
 h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
 .chip.tamat{background:var(--line);color:var(--mute)}
@@ -1619,7 +1620,10 @@ const blnNm=k=>{const [y,m]=k.split('-');return `${BLN[m-1]} ${y}`};
 const annMd=s=>{const lines=String(s||'').split(/\r?\n/);let out='',ul=false;const fmtl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g,'$1<i>$2</i>');
  for(const l of lines){const m=l.match(/^\s*[*•-]\s+(.*)$/);if(m){if(!ul){out+='<ul>';ul=true}out+=`<li>${fmtl(m[1])}</li>`;continue}if(ul){out+='</ul>';ul=false}out+=l.trim()?`<p>${fmtl(l)}</p>`:''}
  return out+(ul?'</ul>':'')};
-const annHtml=a=>`<div class="ann ${esc(a.tahap)}">${annNew.includes(a.id)?'<span class="chip baru">Baharu</span>':''}<span class="chip ${esc(a.tahap)}">${({penting:'Penting',amaran:'Amaran',info:'Makluman'})[a.tahap]||'Makluman'}</span><span class="mute">${fmt(a.tarikh)}</span><h3 style="font-size:18px;margin:8px 0 4px">${esc(a.tajuk)}</h3>${a.gambar?`<img class="annimg" src="${esc(a.gambar)}" alt="${esc(a.tajuk)}" loading="lazy" onerror="this.remove()">`:''}<div class="isi">${annMd(a.isi)}</div></div>`;
+const waMd=s=>String(s||'').replace(/^\* /gm,'• ').replace(/\*\*(.+?)\*\*/g,'\u0001$1\u0001').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/gm,'$1_$2_').replace(/\u0001/g,'*');
+const waUrl=a=>'https://wa.me/?text='+encodeURIComponent(`*${a.tajuk}*\n\n${waMd(a.isi)}\n\n📱 Lihat dalam aplikasi Felo Asrama KPMBP:\nhttps://felo-kpmbp.github.io/#pengumuman`);
+const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
+const annHtml=a=>`<div class="ann ${esc(a.tahap)}">${annNew.includes(a.id)?'<span class="chip baru">Baharu</span>':''}<span class="chip ${esc(a.tahap)}">${({penting:'Penting',amaran:'Amaran',info:'Makluman'})[a.tahap]||'Makluman'}</span><span class="mute">${fmt(a.tarikh)}</span><h3 style="font-size:18px;margin:8px 0 4px">${esc(a.tajuk)}</h3>${a.gambar?`<img class="annimg" src="${esc(a.gambar)}" alt="${esc(a.tajuk)}" loading="lazy" onerror="this.remove()">`:''}<div class="isi">${annMd(a.isi)}</div><div class="acts" style="margin-top:8px"><a class="btn sm wa" href="${esc(waUrl(a))}" target="_blank" rel="noopener">${WA_SVG}Kongsi ke WhatsApp</a></div></div>`;
 const contoh=()=>D.info.contoh?'<p class="note">Data dalam aplikasi ini ialah contoh dan akan digantikan dengan maklumat sebenar oleh Ketua Felo.</p>':'';
 const link=(u,label,cls='pri')=>u?`<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>`:`<span class="btn" aria-disabled="true">${label}</span><p class="note">Pautan belum ditetapkan.</p>`;
 const personRow=(f,extra='',role='')=>`<div class="person">${avatar(f)}<div>${role?`<span class="chip ${role===ROLE[0]?'duty':'sby'}" style="margin-bottom:4px">${role}</span>`:''}<b>${esc(nm(f))}</b><span class="mute">${esc(f?[f.jawatan,f.blok&&'Blok '+f.blok,f.aras&&'Aras '+f.aras].filter(Boolean).join(' · '):'')}${extra}</span>${f?contact(f.telefon):''}</div></div>`;
@@ -1811,7 +1815,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-08a';
+const APPV='2026-12-08b';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
