@@ -1816,6 +1816,14 @@ document.addEventListener('click',e=>{const i=e.target.closest('.av img');if(!i)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;const k=b.dataset.doc,pg=k==='peraturan'?D.halPeraturan:k==='infografik'?HAL_INFO:k==='akademik'?AK.hal:D.halPulangAwal,tt=k==='peraturan'?'Peraturan Asrama dan Kawasan Kolej':k==='infografik'?'Infografik Peraturan Asrama KPMBP':k==='akademik'?'Panduan Kategori Ketidakhadiran Pelajar (JPTK)':'Borang Permohonan Pulang Bermalam Awal';
  const m=$('#modal'),c=m.querySelector('.card');c.style.maxWidth='860px';$('#mbody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-26px;background:var(--card);padding:6px 0 10px;z-index:1"><h2 id="mt" style="font-size:18px">${esc(tt)}</h2><button class="btn pri sm" id="mok">Tutup</button></div>${pg.map((p,i)=>`<img src="${esc(p)}" alt="Halaman ${i+1}" loading="lazy" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff;aspect-ratio:910/1287">`).join('')}`;
  m.classList.add('open');c.scrollTop=0;const x=()=>{m.classList.remove('open');c.style.maxWidth=''};$('#mok').onclick=x;m.onclick=ev=>{if(ev.target===m)x()}});
+const pwa=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!pwa())return;let u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin||!/\.pdf$/i.test(u.pathname))return;e.preventDefault();
+ const nmf=decodeURIComponent(u.pathname.split('/').pop()),doc=/JPTK/i.test(nmf)?'akademik':/Infografik/i.test(nmf)?'infografik':/Borang/i.test(nmf)?'pulang':/Peraturan/i.test(nmf)?'peraturan':'';
+ let fail=null;const fp=fetch(u.href).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new File([b],nmf,{type:'application/pdf'})).catch(()=>fail=1);
+ const m=$('#modal');$('#mbody').innerHTML=`<h2 id="mt" style="font-size:19px;margin:0 0 6px">Fail PDF</h2><p class="mute" style="margin:0 0 14px;word-break:break-word">${esc(nmf.replace(/-/g,' ').replace(/\.pdf$/i,''))}</p><div class="acts" style="flex-direction:column;align-items:stretch">${doc?`<button class="btn pri" id="pdfBaca">Baca dalam aplikasi</button>`:''}<button class="btn ${doc?'':'pri'}" id="pdfSimpan">Simpan atau kongsi PDF</button><button class="btn sm" id="mok">Tutup</button></div><p class="mute" style="font-size:13px;margin:12px 0 0">Pilih "Simpan ke Fail" (iPhone) atau "Muat turun" untuk menyimpan PDF tanpa keluar dari aplikasi.</p>`;
+ m.classList.add('open');const c=()=>m.classList.remove('open');$('#mok').onclick=c;m.onclick=ev=>{if(ev.target===m)c()};
+ const bc=$('#pdfBaca');if(bc)bc.onclick=()=>{c();const t=document.createElement('button');t.dataset.doc=doc;t.hidden=true;document.body.appendChild(t);t.click();t.remove()};
+ $('#pdfSimpan').onclick=async()=>{const f=await fp;try{if(!fail&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nmf});c();return}if(navigator.share){await navigator.share({title:nmf,url:u.href});c();return}}catch(x){if(x&&x.name==='AbortError')return}window.open(u.href,'_blank')}});
 function bukaPilih(){store.set('peranan','');$('#pilih').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#pPel').focus(),50)}
 function tutupPilih(){$('#pilih').hidden=true;document.body.style.overflow='';if(location.hash==='#pilih')history.replaceState(null,'',location.pathname+location.search+'#utama')}
 $('#pPel').onclick=()=>{store.set('peranan','pelajar');tutupPilih();render();popup()};
@@ -1827,7 +1835,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-09a';
+const APPV='2026-12-09b';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
