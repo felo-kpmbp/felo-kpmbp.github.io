@@ -91,7 +91,7 @@ h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
 .po{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:18px;border-radius:18px;border:0;background:#fff;color:#141a26;font:inherit;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .15s}
 .po:hover{transform:translateY(-2px)}.po:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pi{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}.pi svg{width:28px;height:28px}
-.pel .pi{background:#e9f0fa;color:#1f3a68}.fel .pi{background:#fdeeee;color:#c62832}.per .pi{background:#fff4dc;color:#9a6200}.psw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.psw .btn{justify-content:center;min-height:48px}
+.pel .pi{background:#e9f0fa;color:#1f3a68}.fel .pi{background:#fdeeee;color:#c62832}.per .pi{background:#fff4dc;color:#9a6200}.pay .pi{background:#e6f6ee;color:#0a7a45}.psw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.psw .btn{justify-content:center;min-height:48px}
 .pt b{display:block;font-size:19px;line-height:1.2}.pt small{display:block;color:#5a6475;font-size:14px;line-height:1.35;margin-top:3px}
 .pa{font-size:30px;color:#9aa4b5;line-height:1}
 .fel{box-shadow:inset 0 0 0 2px #c62832,0 8px 22px rgba(0,0,0,.18)}
@@ -180,6 +180,7 @@ a.dl{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 
   <div class="pc">
    <button type="button" class="po pel" id="pPel"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><span class="pt"><b>Pelajar &amp; Staf</b><small>Felo bertugas, jadual, peraturan, aduan dan klinik</small></span><span class="pa" aria-hidden="true">›</span></button>
    <button type="button" class="po per" id="pPer"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h7"/></svg></span><span class="pt"><b>Peraturan</b><small>Peraturan asrama dan peraturan akademik</small></span><span class="pa" aria-hidden="true">›</span></button>
+   <a class="po pay" id="pBayar" href="https://bayar.maraeps.my/langkahpembayaran" target="_blank" rel="noopener"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span class="pt"><b>Pembayaran MARAeps</b><small>Langkah dan pautan bayaran Bayar@MARAeps</small></span><span class="pa" aria-hidden="true">›</span></a>
    <a class="po fel" id="pFelo" href="felo/"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="pt"><b>Felo</b><small>Akses khas felo. Kata laluan diperlukan.</small></span><span class="pa" aria-hidden="true">›</span></a>
   </div>
   <p class="pf">Unit Felo &amp; Unit Asrama KPMBP</p>
@@ -1835,7 +1836,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-09b';
+const APPV='2026-12-10a';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
