@@ -205,7 +205,7 @@ a.dl{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 
   "asrama": "Asrama Pelajar KPMBP",
   "kemaskini": "2026-12-01",
   "contoh": false,
-  "pin": "tiada-akses-tanpa-data-json",
+  "pinHash": "",
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
   "syifMinggu": "24 jam",
@@ -1736,6 +1736,9 @@ V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2><a class="b
  <p class="note">Kemas kini terakhir: ${fmt(D.info.kemaskini)}</p></section>`;
 
 /* ---------- Admin ---------- */
+const PIN_ITER=150000;
+const hashPin=async(pin,salt)=>{const e=new TextEncoder();const k=await crypto.subtle.importKey('raw',e.encode(String(pin)),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(salt),iterations:PIN_ITER},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const saltBaru=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let adm=false,atab='umum',am=null,ubah=false;
 const field=(id,label,val,type='text')=>`<div class="fld"><label for="${id}">${label}</label><input type="${type}" id="${id}" value="${esc(val)}"></div>`;
 V.admin=()=>{if(!adm)return `<section class="card" style="max-width:440px"><div class="ttl"><h2>Admin <span class="abadge">MOD ADMIN</span></h2></div><p class="mute">Untuk Ketua Felo dan felo yang dilantik sebagai admin sahaja. Minta PIN daripada Ketua Felo.</p><form id="lf">${field('pin','PIN Admin','','password')}<div class="acts"><button class="btn pri" type="submit">Masuk</button><a class="btn" href="#utama">Kembali ke app</a></div></form></section>`;
@@ -1762,7 +1765,7 @@ const PG={
  umum:pg('Panduan: tukar maklumat umum',[
   'Tekan tab <b>Umum</b>.',
   'Ubah kotak yang berkenaan, contohnya <b>Sesi</b> (Sesi 1 2027/2028) atau <b>Waktu bertugas</b>.',
-  'Untuk menukar <b>PIN admin</b>, taip PIN baharu dalam kotak <b>PIN panel (tukar)</b>. Ingat PIN ini dan serahkan kepada admin seterusnya sahaja.',
+  'Untuk menukar <b>PIN admin</b>, taip PIN baharu (sekurang-kurangnya 8 aksara, campuran huruf dan nombor) dalam kotak <b>PIN admin baharu</b>. Biarkan kosong jika tidak mahu tukar. PIN disimpan secara berkod dan tidak boleh dilihat semula, jadi catat di tempat selamat dan serahkan kepada admin seterusnya secara peribadi sahaja.',
   'Untuk pautan borang (aduan, keluar asrama, e-Klinik dan lain-lain), tampal pautan penuh bermula dengan https://.',
   'Jangan ubah <b>OneSignal App ID</b> kecuali diarahkan, kerana notifikasi pelajar bergantung padanya.',
   'Tekan <b>Simpan</b>.',
@@ -1812,7 +1815,7 @@ const PG={
   'Jika tidak pasti, minta bantuan Ketua Felo sebelum menyimpan.')
 };
 const AB={};
-AB.umum=()=>`<div class="two">${field('i_sesi','Sesi',D.info.sesi||'')}${field('i_os','OneSignal App ID (notifikasi)',D.info.onesignalAppId||'')}${field('i_sk','Waktu bertugas Isnin - Jumaat',D.info.syifKerja||'')}${field('i_sm','Waktu bertugas Sabtu - Ahad',D.info.syifMinggu||'')}${field('i_pin','PIN panel (tukar)',D.info.pin)}${field('l_aduan','Pautan borang aduan kerosakan',D.pautan.aduan,'url')}${field('l_keluar','Pautan borang keluar asrama',D.pautan.keluar,'url')}${field('l_mb','Pautan borang maklum balas',D.pautan.maklumbalas,'url')}${field('l_kl','Pautan borang e-Klinik',D.pautan.klinik||'','url')}${field('l_pa','Pautan borang pulang bermalam awal',D.pautan.pulangAwal||'','text')}</div>
+AB.umum=()=>`<div class="two">${field('i_sesi','Sesi',D.info.sesi||'')}${field('i_os','OneSignal App ID (notifikasi)',D.info.onesignalAppId||'')}${field('i_sk','Waktu bertugas Isnin - Jumaat',D.info.syifKerja||'')}${field('i_sm','Waktu bertugas Sabtu - Ahad',D.info.syifMinggu||'')}${field('i_pin','PIN admin baharu (biarkan kosong jika tidak mahu tukar)','','password')}${field('l_aduan','Pautan borang aduan kerosakan',D.pautan.aduan,'url')}${field('l_keluar','Pautan borang keluar asrama',D.pautan.keluar,'url')}${field('l_mb','Pautan borang maklum balas',D.pautan.maklumbalas,'url')}${field('l_kl','Pautan borang e-Klinik',D.pautan.klinik||'','url')}${field('l_pa','Pautan borang pulang bermalam awal',D.pautan.pulangAwal||'','text')}</div>
  <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="i_contoh" ${D.info.contoh?'checked':''}> Papar nota "data contoh"</label><button class="btn pri" id="s_umum">Simpan</button>`;
 AB.ann=()=>`<form id="af"><input type="hidden" id="a_id"><div class="two">${field('a_tajuk','Tajuk','')}<div class="fld"><label for="a_tahap">Tahap</label><select id="a_tahap"><option value="info">Makluman</option><option value="amaran">Amaran</option><option value="penting">Penting (popup kepada pelajar)</option></select></div>${field('a_tarikh','Tarikh',ymd(today()),'date')}${field('a_tamat','Tamat paparan (maksimum 7 hari)',ymd(new Date(Date.now()+(ANN_HARI-1)*864e5)),'date')}</div>
  ${field('a_gambar','Gambar / poster (pilihan, contoh: foto/poster-sem1.jpg)','')}<div class="fld"><label for="a_isi">Isi pengumuman</label><textarea id="a_isi"></textarea></div><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="a_pin"> Utamakan (di atas pengumuman lain pada tarikh yang sama)</label><button class="btn pri" type="submit">Simpan pengumuman</button> <button class="btn" type="reset">Kosongkan</button></form>
@@ -1827,7 +1830,7 @@ AB.lan=()=>`<p class="mute">Sunting peraturan, jadual harian, nombor kecemasan, 
 const dirty=()=>{D.info.kemaskini=ymd(today());ubah=true};
 const autoFill=k=>{/* duty dan standby berselang lelaki/perempuan */const [y,m]=k.split('-').map(Number);const n=new Date(y,m,0).getDate();const L=D.felo.filter(f=>f.jantina!=='P').map(f=>f.id),P=D.felo.filter(f=>f.jantina==='P').map(f=>f.id);const off=Object.keys(D.jadual).sort().indexOf(k);
  return Array.from({length:n},(_,i)=>{const l=L.length?L[(i+Math.max(off,0)*n)%L.length]:'',p=P.length?P[(i+Math.max(off,0)*n)%P.length]:'';return {felo:i%2?[p,l]:[l,p],catatan:''}})};
-const exportJson=()=>JSON.stringify(D,null,1);
+const exportJson=()=>{const c=JSON.parse(JSON.stringify(D));if(c.info)delete c.info.pin;return JSON.stringify(c,null,1)};
 
 /* ---------- Router ---------- */
 function render(){let r=location.hash.slice(1)||'utama';if(r==='pilih'){bukaPilih();r='utama'}if(!V[r])r='utama';
@@ -1846,13 +1849,13 @@ function render(){let r=location.hash.slice(1)||'utama';if(r==='pilih'){bukaPili
  if(r==='pengumuman'){const al=$('#al'),aq=$('#aq');al.innerHTML=annList('');aq.oninput=()=>al.innerHTML=annList(aq.value);document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{annF=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>x.classList.toggle('pri',x===b));al.innerHTML=annList(aq.value)})}
 }
 function bindAdmin(){
- const lf=$('#lf');if(lf){lf.onsubmit=e=>{e.preventDefault();if($('#pin').value===String(D.info.pin)){adm=true;render()}else toast('PIN tidak tepat')};return}
+ const lf=$('#lf');if(lf){lf.onsubmit=async e=>{e.preventDefault();const v=$('#pin').value,bt=lf.querySelector('[type=submit]');if(!v||!D.info.pinHash||!D.info.pinSalt){toast('PIN tidak tepat');return}bt.disabled=true;bt.textContent='Menyemak...';let ok=false;try{ok=(await hashPin(v,D.info.pinSalt))===D.info.pinHash}catch(x){toast('Pelayar ini tidak menyokong semakan PIN');}bt.disabled=false;bt.textContent='Masuk';if(ok){adm=true;render()}else toast('PIN tidak tepat')};return}
  document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{atab=b.dataset.at;render()});
  $('#dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportJson()],{type:'application/json'}));a.download='data.json';document.body.appendChild(a);a.click();a.remove();ubah=false;toast('Fail data.json dimuat turun')}catch(e){toast('Muat turun disekat, guna Salin JSON')}};
  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(exportJson());ubah=false;toast('JSON disalin')}catch(e){toast('Tidak dapat menyalin')}};
  $('#lo').onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c=1;b.textContent=ubah?'Belum muat turun data.json. Tekan lagi untuk log keluar':'Tekan lagi untuk log keluar';b.classList.add('wrap');return}adm=false;atab='umum';am=null;ubah=false;toast('Anda telah log keluar daripada Admin');if(location.hash==='#utama')render();else location.hash='#utama'};
  const ab=$('#ab');
- if(atab==='umum')$('#s_umum').onclick=()=>{D.info.sesi=$('#i_sesi').value;D.info.onesignalAppId=$('#i_os').value.trim();D.info.syifKerja=$('#i_sk').value;D.info.syifMinggu=$('#i_sm').value;D.info.pin=$('#i_pin').value||D.info.pin;D.pautan.aduan=$('#l_aduan').value.trim();D.pautan.keluar=$('#l_keluar').value.trim();D.pautan.maklumbalas=$('#l_mb').value.trim();D.pautan.klinik=$('#l_kl').value.trim();D.pautan.pulangAwal=$('#l_pa').value.trim();D.info.contoh=$('#i_contoh').checked;dirty();toast('Disimpan')};
+ if(atab==='umum')$('#s_umum').onclick=async()=>{const np=$('#i_pin').value;if(np){if(np.length<8){toast('PIN baharu mesti sekurang-kurangnya 8 aksara');return}const sl=saltBaru();D.info.pinHash=await hashPin(np,sl);D.info.pinSalt=sl;delete D.info.pin;$('#i_pin').value='';toast('PIN ditukar. Muat turun data.json dan muat naik ke GitHub')}D.info.sesi=$('#i_sesi').value;D.info.onesignalAppId=$('#i_os').value.trim();D.info.syifKerja=$('#i_sk').value;D.info.syifMinggu=$('#i_sm').value;D.pautan.aduan=$('#l_aduan').value.trim();D.pautan.keluar=$('#l_keluar').value.trim();D.pautan.maklumbalas=$('#l_mb').value.trim();D.pautan.klinik=$('#l_kl').value.trim();D.pautan.pulangAwal=$('#l_pa').value.trim();D.info.contoh=$('#i_contoh').checked;dirty();if(!np)toast('Disimpan')};
  if(atab==='ann'){const fill=a=>{$('#a_id').value=a.id;$('#a_tajuk').value=a.tajuk;$('#a_tahap').value=a.tahap;$('#a_tarikh').value=a.tarikh;$('#a_tamat').value=a.tamat;$('#a_isi').value=a.isi;$('#a_gambar').value=a.gambar||'';$('#a_pin').checked=!!a.pin;$('#a_tajuk').focus()};
   $('#af').onsubmit=e=>{e.preventDefault();const t=$('#a_tajuk').value.trim();if(!t){toast('Tajuk diperlukan');return}const o={id:$('#a_id').value||'p'+Date.now(),tajuk:t,tahap:$('#a_tahap').value,tarikh:$('#a_tarikh').value,tamat:$('#a_tamat').value,isi:$('#a_isi').value.trim(),pin:$('#a_pin').checked};o.tamat=annEnd(o);const g=$('#a_gambar').value.trim();if(g)o.gambar=g;const i=D.pengumuman.findIndex(a=>a.id===o.id);if(i>=0)D.pengumuman[i]=o;else D.pengumuman.unshift(o);dirty();render();toast('Pengumuman disimpan')};
   ab.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>fill(D.pengumuman.find(a=>a.id===b.dataset.ae)));
@@ -1915,7 +1918,7 @@ $('#pAdmin').onclick=()=>{store.set('peranan','pelajar');tutupPilih();if(locatio
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-18d';
+const APPV='2026-12-18e';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
