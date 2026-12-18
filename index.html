@@ -80,22 +80,24 @@ main{max-width:1100px;margin:-44px auto 0;padding:0 max(4vw,16px)}
 .ann .annimg{display:block;width:100%;max-width:480px;height:auto;border-radius:10px;margin:10px 0 6px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
 h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
 .chip.tamat{background:var(--line);color:var(--mute)}
-#pilih{position:fixed;inset:0;z-index:80;background:#1f3a68;overflow-y:auto;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+#pilih{position:fixed;inset:0;z-index:80;background:#1f3a68;overflow-y:auto;display:grid;place-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
 #pilih[hidden]{display:none}
 #pilih::after{content:"";position:fixed;left:0;right:0;bottom:0;height:6px;background:#c62832}
 .pk{width:100%;max-width:440px;text-align:center;color:#fff}
-.pl{height:116px;width:auto;background:#fff;border-radius:22px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.pk h1{font-size:clamp(24px,6vw,30px);line-height:1.15;margin:18px 0 6px;color:#fff}
-.ps{margin:0;opacity:.8;font-size:14px}.pq{margin:26px 0 12px;font-weight:700;font-size:15px;opacity:.95}
-.pc{display:grid;gap:12px}
-.po{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:18px;border-radius:18px;border:0;background:#fff;color:#141a26;font:inherit;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .15s}
+.pl{height:76px;width:auto;background:#fff;border-radius:18px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.pk h1{font-size:clamp(20px,5.4vw,26px);line-height:1.15;margin:10px 0 4px;color:#fff}
+.ps{margin:0;opacity:.8;font-size:13px}.pq{margin:14px 0 10px;font-weight:700;font-size:15px;opacity:.95}
+.pc{display:grid;gap:9px}
+.po{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:11px 14px;border-radius:14px;border:0;background:#fff;color:#141a26;font:inherit;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .15s}
 .po:hover{transform:translateY(-2px)}.po:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.pi{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}.pi svg{width:28px;height:28px}
-.pel .pi{background:#e9f0fa;color:#1f3a68}.fel .pi{background:#fdeeee;color:#c62832}.per .pi{background:#fff4dc;color:#9a6200}.pay .pi{background:#e6f6ee;color:#0a7a45}.psw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.psw .btn{justify-content:center;min-height:48px}
-.pt b{display:block;font-size:19px;line-height:1.2}.pt small{display:block;color:#5a6475;font-size:14px;line-height:1.35;margin-top:3px}
-.pa{font-size:30px;color:#9aa4b5;line-height:1}
+.pi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}.pi svg{width:23px;height:23px}
+.pel .pi{background:#e9f0fa;color:#1f3a68}.fel .pi{background:#fdeeee;color:#c62832}.per .pi{background:#fff4dc;color:#9a6200}.pay .pi{background:#e6f6ee;color:#0a7a45}.adm .pi{background:#eef0f7;color:#1f3a68}.psw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.psw .btn{justify-content:center;min-height:48px}
+.pt b{display:block;font-size:17px;line-height:1.2}.pt small{display:block;color:#5a6475;font-size:13px;line-height:1.3;margin-top:2px}
+.pa{font-size:26px;color:#9aa4b5;line-height:1}
 .fel{box-shadow:inset 0 0 0 2px #c62832,0 8px 22px rgba(0,0,0,.18)}
-.pf{margin-top:24px;font-size:12px;opacity:.7}
+.psq{display:grid;grid-template-columns:repeat(2,minmax(0,124px));justify-content:center;gap:14px}.psq .po{grid-template-columns:1fr;justify-items:center;align-content:center;text-align:center;aspect-ratio:1/1;gap:4px;padding:8px}.psq .pt b{font-size:16px}.psq .pt small{font-size:12px;margin-top:0}.psq .pa{display:none}.psq .pi{width:38px;height:38px}.psq .pi svg{width:21px;height:21px}
+.pf{margin-top:12px;font-size:12px;opacity:.7}
+@media(max-height:700px){.pl{height:58px}.pk h1{font-size:20px;margin:8px 0 2px}.pq{margin:10px 0 8px}.pc{gap:7px}.po{padding:9px 12px}.pi{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.po{transition:none}}
 .siapa{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px;margin-bottom:12px}.siapa b{color:var(--ink)}.btn.tk{border-color:var(--red2);color:var(--red2)}
 .chip.baru{background:var(--teal);color:#fff}
@@ -181,7 +183,10 @@ a.dl{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 
    <button type="button" class="po pel" id="pPel"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><span class="pt"><b>Pelajar &amp; Staf</b><small>Felo bertugas, jadual, peraturan, aduan dan klinik</small></span><span class="pa" aria-hidden="true">›</span></button>
    <button type="button" class="po per" id="pPer"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h7"/></svg></span><span class="pt"><b>Peraturan</b><small>Peraturan asrama dan peraturan akademik</small></span><span class="pa" aria-hidden="true">›</span></button>
    <a class="po pay" id="pBayar" href="https://bayar.maraeps.my/langkahpembayaran" target="_blank" rel="noopener"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span class="pt"><b>Pembayaran MARAeps</b><small>Langkah dan pautan bayaran Bayar@MARAeps</small></span><span class="pa" aria-hidden="true">›</span></a>
-   <a class="po fel" id="pFelo" href="felo/"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="pt"><b>Felo</b><small>Akses khas felo. Kata laluan diperlukan.</small></span><span class="pa" aria-hidden="true">›</span></a>
+   <div class="psq">
+   <a class="po fel" id="pFelo" href="felo/"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="pt"><b>Felo</b><small>Akses khas felo</small></span><span class="pa" aria-hidden="true">›</span></a>
+   <button type="button" class="po adm" id="pAdmin"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="pt"><b>Admin</b><small>Kemas kini data</small></span><span class="pa" aria-hidden="true">›</span></button>
+   </div>
   </div>
   <p class="pf">Unit Felo &amp; Unit Asrama KPMBP</p>
  </div>
@@ -1723,13 +1728,13 @@ V.pulang=()=>`<section class="card"><div class="ttl"><h2>Borang pulang bermalam 
  <p class="note">Dilarang menggunakan waktu pulang bermalam sebagai waktu outing. Jika ada program kolej, pelajar tidak dibenarkan pulang bermalam.</p></section>`;
 V.harian=()=>`<section class="card"><div class="ttl"><h2>Jadual harian asrama</h2><span class="mute">Hari kuliah</span></div><div class="list">${D.harian.map(h=>`<div class="row"><time>${esc(h.masa)}</time><div>${esc(h.aktiviti)}</div></div>`).join('')}</div>${contoh()}</section>`;
 V.faq=()=>`<section class="card"><div class="ttl"><h2>Soalan lazim</h2></div>${D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p style="margin-top:0">${esc(f.j)}</p></details>`).join('')}</section>`;
-V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2><a class="btn sm" href="#pilih">Tukar pengguna</a></div><div class="quick">${[['aduan','Aduan kerosakan','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['https://mara.my/kpmacademiccalendar','Kalendar akademik KPM','cal'],['https://smp.hiedumara.com/','Sistem Maklumat Pelajar (SMP)','book'],['faq','Soalan lazim','help'],['admin','Kemas kini (Felo)','door']].map(([h,l,i])=>/^https:/.test(h)?`<a href="${h}" target="_blank" rel="noopener">${svg(i)}${l}</a>`:`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
+V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2><a class="btn sm" href="#pilih">Tukar pengguna</a></div><div class="quick">${[['aduan','Aduan kerosakan','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['https://mara.my/kpmacademiccalendar','Kalendar akademik KPM','cal'],['https://smp.hiedumara.com/','Sistem Maklumat Pelajar (SMP)','book'],['faq','Soalan lazim','help'],['admin','Admin','door']].map(([h,l,i])=>/^https:/.test(h)?`<a href="${h}" target="_blank" rel="noopener">${svg(i)}${l}</a>`:`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
  <p class="note">Kemas kini terakhir: ${fmt(D.info.kemaskini)}</p></section>`;
 
 /* ---------- Admin ---------- */
 let adm=false,atab='umum',am=null;
 const field=(id,label,val,type='text')=>`<div class="fld"><label for="${id}">${label}</label><input type="${type}" id="${id}" value="${esc(val)}"></div>`;
-V.admin=()=>{if(!adm)return `<section class="card" style="max-width:440px"><div class="ttl"><h2>Kemas kini data</h2></div><p class="mute">Untuk Ketua Felo dan felo sahaja.</p><form id="lf">${field('pin','PIN felo','','password')}<button class="btn pri" type="submit">Masuk</button></form></section>`;
+V.admin=()=>{if(!adm)return `<section class="card" style="max-width:440px"><div class="ttl"><h2>Admin</h2></div><p class="mute">Untuk Ketua Felo dan felo sahaja.</p><form id="lf">${field('pin','PIN Admin','','password')}<button class="btn pri" type="submit">Masuk</button></form></section>`;
  const T=[['umum','Umum'],['ann','Pengumuman'],['jad','Jadual'],['fel','Felo'],['ar','Aras'],['lan','Lanjutan']];
  return `<section class="card"><div class="ttl"><h2>Panel kemas kini</h2><span class="acts"><button class="btn tl" id="dl">Muat turun data.json</button><button class="btn" id="cp">Salin JSON</button></span></div>
  <p class="mute" style="margin-top:0">Perubahan berkuat kuasa serta-merta dalam pelayar ini. Untuk pelajar melihatnya, muat naik data.json baharu ke hosting (contoh GitHub Pages).</p>
@@ -1830,13 +1835,13 @@ function tutupPilih(){$('#pilih').hidden=true;document.body.style.overflow='';if
 $('#pPel').onclick=()=>{store.set('peranan','pelajar');tutupPilih();render();popup()};
 $('#pPer').onclick=()=>{store.set('peranan','peraturan');perSek='asrama';tutupPilih();if(location.hash==='#peraturan')render();else location.hash='#peraturan'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;perSek=b.dataset.ps;render();window.scrollTo(0,0)});
-$('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){}};
+$('#pAdmin').onclick=()=>{store.set('peranan','pelajar');tutupPilih();if(location.hash==='#admin')render();else location.hash='#admin'}; $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){}};
 {const per=store.get('peranan');let lihat=false;try{lihat=sessionStorage.getItem('lihatPelajar')==='1'}catch(e){}
  if(location.hash!=='#pilih'){if(per==='felo'&&!lihat)location.replace('felo/');else if(!per)bukaPilih();else if(per==='peraturan'&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#peraturan')}}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-10a';
+const APPV='2026-12-18a';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
