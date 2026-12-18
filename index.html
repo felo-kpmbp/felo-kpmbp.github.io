@@ -158,6 +158,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .fld{display:grid;gap:6px;margin-bottom:12px}.fld label{font-weight:700;font-size:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .atabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+body.modAdmin{padding-bottom:24px}body.modAdmin .bnav,body.modAdmin nav.tabs{display:none!important}
+.pg{background:light-dark(#f3f6fb,#16223a);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin:0 0 14px}.pg summary{color:light-dark(#1f3a68,#cfe0ff)}.pg ol{margin:0 0 12px;padding-left:22px}.pg li{margin:6px 0}.pg li b{color:var(--ink)}.pg .tip{font-size:14px;color:var(--mute);margin:0 0 12px}
+.abadge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;background:#c62832;color:#fff;border-radius:999px;padding:3px 10px;vertical-align:middle;margin-left:8px}.tabdesc{margin:0 0 10px;font-size:15px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:760px){nav.tabs{display:none}.bnav{display:grid}.duty{grid-template-columns:1fr}.cal{gap:3px}.day{min-height:70px;padding:4px 3px;font-size:11px;border-radius:9px}.day .pill{font-size:10px;padding:2px 3px;border-radius:5px;margin-top:3px}.ag .sy{display:none}.day .d{font-size:14px}.cal .h{font-size:11px}.list .row{grid-template-columns:104px minmax(0,1fr)}}
@@ -1735,11 +1738,79 @@ V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2><a class="b
 /* ---------- Admin ---------- */
 let adm=false,atab='umum',am=null,ubah=false;
 const field=(id,label,val,type='text')=>`<div class="fld"><label for="${id}">${label}</label><input type="${type}" id="${id}" value="${esc(val)}"></div>`;
-V.admin=()=>{if(!adm)return `<section class="card" style="max-width:440px"><div class="ttl"><h2>Admin</h2></div><p class="mute">Untuk Ketua Felo dan felo sahaja.</p><form id="lf">${field('pin','PIN Admin','','password')}<button class="btn pri" type="submit">Masuk</button></form></section>`;
+V.admin=()=>{if(!adm)return `<section class="card" style="max-width:440px"><div class="ttl"><h2>Admin <span class="abadge">MOD ADMIN</span></h2></div><p class="mute">Untuk Ketua Felo dan felo yang dilantik sebagai admin sahaja. Minta PIN daripada Ketua Felo.</p><form id="lf">${field('pin','PIN Admin','','password')}<div class="acts"><button class="btn pri" type="submit">Masuk</button><a class="btn" href="#utama">Kembali ke app</a></div></form></section>`;
  const T=[['umum','Umum'],['ann','Pengumuman'],['jad','Jadual'],['fel','Felo'],['ar','Aras'],['lan','Lanjutan']];
- return `<section class="card"><div class="ttl"><h2>Panel kemas kini</h2><span class="acts"><button class="btn tl" id="dl">Muat turun data.json</button><button class="btn" id="cp">Salin JSON</button><button class="btn" id="lo">Log keluar</button></span></div>
- <p class="mute" style="margin-top:0">Perubahan berkuat kuasa serta-merta dalam pelayar ini. Untuk pelajar melihatnya, muat naik data.json baharu ke hosting (contoh GitHub Pages).</p>
- <div class="atabs">${T.map(([k,l])=>`<button class="btn sm ${k===atab?'pri':''}" data-at="${k}">${l}</button>`).join('')}</div><div id="ab">${AB[atab]()}</div></section>`};
+ return `<section class="card"><div class="ttl"><h2>Panel Admin <span class="abadge">MOD ADMIN</span></h2></div>
+ <div class="acts" style="margin:0 0 12px"><button class="btn tl" id="dl">Muat turun data.json</button><button class="btn" id="cp">Salin JSON</button><a class="btn" href="#utama">Kembali ke app</a><button class="btn" id="lo">Log keluar</button></div>
+ ${PG.mula}
+ <p class="mute" style="margin:4px 0 8px">Pilih bahagian yang hendak dikemas kini:</p>
+ <div class="atabs">${T.map(([k,l])=>`<button class="btn sm ${k===atab?'pri':''}" data-at="${k}">${l}</button>`).join('')}</div><p class="tabdesc"><b>${TD[atab]}</b></p>${PG[atab]}<div id="ab">${AB[atab]()}</div></section>`};
+const pg=(t,steps,tip)=>`<details class="pg"><summary>${t}</summary><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol>${tip?`<p class="tip">${tip}</p>`:''}</details>`;
+const TD={umum:'Umum: sesi semasa, waktu bertugas, PIN admin dan pautan borang.',ann:'Pengumuman: makluman kepada pelajar (dipapar maksimum 7 hari).',jad:'Jadual: felo duty dan felo standby bagi setiap hari dalam sebulan.',fel:'Felo: senarai felo, jawatan, blok, aras, telefon dan foto.',ar:'Aras: felo bagi setiap aras dan maklumat ketua aras.',lan:'Lanjutan: peraturan, jadual harian, nombor kecemasan, soalan lazim dan blok (format JSON).'};
+const PG={
+ mula:pg('Mula di sini: cara admin mengemas kini app (baca dahulu)',[
+  '<b>Pilih bahagian</b> yang hendak diubah (Umum, Pengumuman, Jadual, Felo, Aras atau Lanjutan). Setiap bahagian ada panduannya sendiri.',
+  '<b>Buat perubahan</b> dan tekan butang <b>Simpan</b> jika ada. Bagi Jadual, Felo dan Aras, perubahan disimpan terus semasa anda menaip atau memilih.',
+  'Perubahan ini baru wujud <b>dalam telefon anda sahaja</b>. Pelajar belum nampak.',
+  'Tekan <b>Muat turun data.json</b> di bahagian atas. Fail data.json akan disimpan dalam telefon atau komputer anda (folder Downloads / Files).',
+  'Buka <b>github.com/felo-kpmbp/felo-kpmbp.github.io</b> dan log masuk akaun GitHub yang diberi akses kepada organisasi felo-kpmbp.',
+  'Tekan <b>Add file</b>, kemudian <b>Upload files</b>. Pilih fail <b>data.json</b> yang baru dimuat turun. Pastikan namanya tepat <b>data.json</b> (bukan data (1).json).',
+  'Tekan <b>Commit changes</b>. Fail lama akan diganti dengan yang baharu.',
+  'Tunggu <b>1 hingga 2 minit</b>, kemudian buka app sebagai pelajar untuk semak perubahan sudah kelihatan.',
+  'Tekan <b>Log keluar</b> apabila selesai.'],
+  'Penting: jangan tutup atau muat semula app sebelum Muat turun data.json, kerana perubahan yang belum dimuat turun akan hilang. Jika tidak boleh muat turun, tekan Salin JSON dan tampal ke dalam fail data.json di GitHub (buka data.json, ikon pensel, padam semua, tampal, Commit changes).'),
+ umum:pg('Panduan: tukar maklumat umum',[
+  'Tekan tab <b>Umum</b>.',
+  'Ubah kotak yang berkenaan, contohnya <b>Sesi</b> (Sesi 1 2027/2028) atau <b>Waktu bertugas</b>.',
+  'Untuk menukar <b>PIN admin</b>, taip PIN baharu dalam kotak <b>PIN panel (tukar)</b>. Ingat PIN ini dan serahkan kepada admin seterusnya sahaja.',
+  'Untuk pautan borang (aduan, keluar asrama, e-Klinik dan lain-lain), tampal pautan penuh bermula dengan https://.',
+  'Jangan ubah <b>OneSignal App ID</b> kecuali diarahkan, kerana notifikasi pelajar bergantung padanya.',
+  'Tekan <b>Simpan</b>.',
+  'Ikut panduan <b>Mula di sini</b> langkah 4 hingga 8 untuk siarkan kepada pelajar.']),
+ ann:pg('Panduan: tambah, sunting atau padam pengumuman',[
+  'Tekan tab <b>Pengumuman</b>.',
+  'Isi <b>Tajuk</b> dan <b>Isi pengumuman</b>.',
+  'Pilih <b>Tahap</b>: Makluman (biasa), Amaran (perlu perhatian), atau Penting (muncul sebagai popup kepada pelajar). Guna Penting untuk perkara mustahak sahaja.',
+  'Semak <b>Tarikh</b> mula dan <b>Tamat paparan</b>. Pengumuman dipapar paling lama 7 hari.',
+  'Jika ada poster, taip lokasinya dalam kotak Gambar (contoh: foto/poster-sem1.jpg). Poster mesti dimuat naik dahulu ke folder <b>foto</b> di GitHub.',
+  'Tekan <b>Simpan pengumuman</b>.',
+  'Untuk membetulkan pengumuman lama: tekan <b>Sunting</b> di senarai bawah, ubah, kemudian Simpan pengumuman.',
+  'Untuk membuang: tekan <b>Padam</b>, kemudian tekan sekali lagi untuk sahkan.',
+  'Ikut panduan <b>Mula di sini</b> langkah 4 hingga 8 untuk siarkan kepada pelajar.']),
+ jad:pg('Panduan: sediakan jadual duty bulanan',[
+  'Tekan tab <b>Jadual</b>.',
+  'Untuk bulan baharu: pilih bulan dalam kotak <b>Tambah bulan baharu</b>, kemudian tekan <b>Tambah</b>. Jadual akan diisi automatik secara bergilir.',
+  'Untuk menyunting bulan sedia ada: pilih bulan dalam <b>Bulan untuk disunting</b>.',
+  'Semak setiap hari. Tukar <b>Felo duty</b> atau <b>Felo standby</b> dengan memilih nama dalam kotak pilihan.',
+  'Taip <b>Catatan</b> jika perlu (contoh: Cuti umum, Tukar ganti).',
+  '<b>Isi automatik</b> akan menulis semula SEMUA nama bagi bulan itu. Guna hanya jika mahu mula semula.',
+  '<b>Padam bulan ini</b> membuang seluruh jadual bulan itu (tekan dua kali untuk sahkan).',
+  'Perubahan disimpan terus. Ikut panduan <b>Mula di sini</b> langkah 4 hingga 8 untuk siarkan kepada pelajar.'],
+  'Nama felo dalam pilihan datang daripada tab Felo. Tambah felo baharu di sana dahulu.'),
+ fel:pg('Panduan: tambah atau kemas kini felo',[
+  'Tekan tab <b>Felo</b>.',
+  'Untuk felo baharu: tekan <b>Tambah felo</b> di bawah jadual. Satu baris baharu akan muncul di hujung.',
+  'Isi <b>Gelaran</b> (En., Pn., Cik, Ust.), <b>Nama</b>, <b>Nama ringkas</b>, <b>Jawatan</b>, <b>Blok</b>, <b>Aras</b>, <b>Rumah/bilik</b> dan <b>Telefon</b>.',
+  'Isi <b>L/P</b> dengan huruf <b>L</b> (lelaki) atau <b>P</b> (perempuan). Ini digunakan untuk giliran jadual automatik.',
+  'Untuk foto: muat naik gambar ke folder <b>foto</b> di GitHub (contoh F14.jpg), kemudian taip foto/F14.jpg dalam kotak Foto.',
+  'Untuk felo yang bertukar atau tamat: tekan <b>Padam</b> di hujung barisnya, kemudian tekan sekali lagi. Semak semula tab Jadual dan Aras selepas itu.',
+  'Elakkan menukar <b>ID</b> felo kecuali perlu, kerana ID digunakan oleh Jadual dan Aras.',
+  'Perubahan disimpan terus. Ikut panduan <b>Mula di sini</b> langkah 4 hingga 8 untuk siarkan kepada pelajar.'],
+  'Tip: leret jadual ke kiri dan kanan untuk melihat semua lajur di telefon.'),
+ ar:pg('Panduan: kemas kini felo aras dan ketua aras',[
+  'Tekan tab <b>Aras</b>. Setiap blok dipaparkan berasingan.',
+  'Cari baris aras yang hendak diubah.',
+  'Dalam kotak <b>ID felo</b>, taip ID felo bagi aras itu (lihat ID dalam tab Felo). Jika lebih daripada seorang, pisahkan dengan koma, contoh: F01, F05.',
+  'Isi maklumat <b>Ketua aras</b>: nama, kelas, bilik dan telefon. Kemas kini setiap sesi baharu.',
+  'Perubahan disimpan terus. Ikut panduan <b>Mula di sini</b> langkah 4 hingga 8 untuk siarkan kepada pelajar.']),
+ lan:pg('Panduan: bahagian Lanjutan (berhati-hati)',[
+  'Tekan tab <b>Lanjutan</b>. Bahagian ini untuk admin yang sudah biasa sahaja.',
+  'Setiap kotak mengandungi data dalam format JSON. Ubah <b>teks di antara tanda petikan</b> sahaja.',
+  'Jangan buang tanda <b>" , : [ ] { }</b>. Kesilapan kecil akan menyebabkan data tidak boleh disimpan.',
+  'Tekan <b>Simpan JSON</b>. Jika keluar mesej <b>Ralat format JSON</b>, tiada apa yang disimpan. Semak semula tanda yang terpadam.',
+  'Ikut panduan <b>Mula di sini</b> langkah 4 hingga 8 untuk siarkan kepada pelajar.'],
+  'Jika tidak pasti, minta bantuan Ketua Felo sebelum menyimpan.')
+};
 const AB={};
 AB.umum=()=>`<div class="two">${field('i_sesi','Sesi',D.info.sesi||'')}${field('i_os','OneSignal App ID (notifikasi)',D.info.onesignalAppId||'')}${field('i_sk','Waktu bertugas Isnin - Jumaat',D.info.syifKerja||'')}${field('i_sm','Waktu bertugas Sabtu - Ahad',D.info.syifMinggu||'')}${field('i_pin','PIN panel (tukar)',D.info.pin)}${field('l_aduan','Pautan borang aduan kerosakan',D.pautan.aduan,'url')}${field('l_keluar','Pautan borang keluar asrama',D.pautan.keluar,'url')}${field('l_mb','Pautan borang maklum balas',D.pautan.maklumbalas,'url')}${field('l_kl','Pautan borang e-Klinik',D.pautan.klinik||'','url')}${field('l_pa','Pautan borang pulang bermalam awal',D.pautan.pulangAwal||'','text')}</div>
  <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="i_contoh" ${D.info.contoh?'checked':''}> Papar nota "data contoh"</label><button class="btn pri" id="s_umum">Simpan</button>`;
@@ -1765,6 +1836,7 @@ function render(){let r=location.hash.slice(1)||'utama';if(r==='pilih'){bukaPili
  const Bn=baru(),dotOn=h=>(h==='jadual'&&Bn.jad.length)||(h==='pengumuman'&&Bn.ann.length&&r!=='pengumuman'&&r!=='utama');
  $('#tabs').innerHTML=NAV.map(([h,l])=>`<a href="#${h}" class="${h===cur?'on':''}">${l}${dotOn(h)?'<span class="dot" aria-label="baharu"></span>':''}</a>`).join('');
  $('#bnav').innerHTML=NAV.map(([h,l,i,s])=>`<a href="#${h}" class="${h===cur?'on':''}">${svg(i)}${s||l}${dotOn(h)?'<span class="dot" aria-label="baharu"></span>':''}</a>`).join('');
+ document.body.classList.toggle('modAdmin',r==='admin');
  $('#app').innerHTML=V[r]();
  if(r==='utama'||r==='pengumuman')markAnn();
  if(r==='felo'){$('#fl').innerHTML=feloList('');$('#q').oninput=e=>$('#fl').innerHTML=feloList(e.target.value)}
@@ -1843,7 +1915,7 @@ $('#pAdmin').onclick=()=>{store.set('peranan','pelajar');tutupPilih();if(locatio
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-18c';
+const APPV='2026-12-18d';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
