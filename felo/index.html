@@ -67,7 +67,9 @@ const tob64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(C.s),iterations:C.n,hash:'SHA-256'},base,256)}
 async function open(raw){const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(C.i)},key,b64(C.d));return new TextDecoder().decode(pt)}
-function show(html){st.set('peranan','felo');document.open();document.write(html);document.close()}
+function show(html){st.set('peranan','felo');document.open();document.write(html);document.close();kemas()}
+// Had lebar menu pilihan supaya nama felo yang panjang tidak terkeluar dari kad. Kekalkan jika portal dibina semula.
+function kemas(){const g=document.createElement('style');g.textContent='select{box-sizing:border-box;min-width:0!important;max-width:100%!important;text-overflow:ellipsis}:has(>select){min-width:0!important;max-width:100%!important}';(document.head||document.documentElement).appendChild(g)}
 const saved=st.get(K),boxEl=document.getElementById('box');
 if(saved){boxEl.style.visibility='hidden';open(b64(saved)).then(show).catch(()=>{st.del(K);boxEl.style.visibility='';document.getElementById('pw').focus()})}
 const f=document.getElementById('f'),pw=document.getElementById('pw'),go=document.getElementById('go'),err=document.getElementById('err'),box=document.getElementById('box');
