@@ -99,7 +99,15 @@ h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
 .fel{box-shadow:inset 0 0 0 2px #c62832,0 8px 22px rgba(0,0,0,.18)}
 .psq{display:grid;grid-template-columns:repeat(2,minmax(0,124px));justify-content:center;gap:14px}.psq .po{grid-template-columns:1fr;justify-items:center;align-content:center;text-align:center;aspect-ratio:1/1;gap:4px;padding:8px}.psq .pt b{font-size:16px}.psq .pt small{font-size:12px;margin-top:0}.psq .pa{display:none}.psq .pi{width:38px;height:38px}.psq .pi svg{width:21px;height:21px}
 .pf{margin-top:12px;font-size:12px;opacity:.7}
-@media(max-height:700px){.pl{height:58px}.pk h1{font-size:20px;margin:8px 0 2px}.pq{margin:10px 0 8px}.pc{gap:7px}.po{padding:9px 12px}.pi{width:38px;height:38px}}
+.ptajuk{margin:7px 2px -2px;text-align:left;font-size:13px;font-weight:600;color:#d3ddec}
+.p4,.p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.p4 .po{position:relative;grid-template-columns:1fr;align-content:start;gap:8px;padding:12px}.p4 .pa,.p2 .pa,.p2 .pt small{display:none}.p4 .pi{width:36px;height:36px}.p4 .pi svg{width:20px;height:20px}.p4 .pt b{font-size:15.5px}
+.kom .pi{background:#fdeeee;color:#b3202b}.ele .pi{background:#fff4dc;color:#855600}
+.akan{cursor:default;background:#e3e8f0}.akan:hover{transform:none}.lk{position:absolute;top:12px;right:10px;background:#1f3a68;color:#fff;font-size:11px;font-weight:600;line-height:1;padding:5px 7px;border-radius:7px}
+.p2 .po{display:flex;justify-content:center;gap:8px;min-height:46px;padding:6px 10px;background:transparent;border:1px solid #7f95ba;box-shadow:none;color:#fff}.p2 .pi{width:22px;height:22px;background:none;color:#fff}.p2 .pi svg{width:19px;height:19px}.p2 .pt b{font-size:15px}
+.quick .akanq{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;border:1px dashed var(--line);color:var(--ink);font-weight:700}.akanq small{font-weight:600;font-size:12px;color:var(--ink);opacity:.8}
+@media(max-height:760px){#pilih .pf{display:none}#pilih .pl{height:48px}#pilih .pk h1{margin:6px 0 2px;font-size:19px}}
+@media(max-height:700px){.p4 .po{padding:9px 10px;gap:5px}.p4 .pi{width:32px;height:32px}.ptajuk{margin-top:4px}.pl{height:58px}.pk h1{font-size:20px;margin:8px 0 2px}.pq{margin:10px 0 8px}.pc{gap:7px}.po{padding:9px 12px}.pi{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.po{transition:none}}
 .siapa{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px;margin-bottom:12px}.siapa b{color:var(--ink)}.btn.tk{border-color:var(--red2);color:var(--red2)}.tright{display:flex;align-items:center;gap:8px}.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;flex:none}.tbtn:hover{background:rgba(255,255,255,.22)}.tbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:480px){.top .row{position:relative}.tbtn span{display:none}.tbtn{position:absolute;top:-8px;right:-4px;padding:0;width:38px;height:38px;min-height:38px;justify-content:center}}
 .chip.baru{background:var(--teal);color:#fff}
@@ -183,12 +191,18 @@ a.dl{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 
   <img class="pl" src="foto/logo-asrama.png" alt="Logo Felo KPMBP" onerror="this.style.display='none'">
   <h1 id="pilihT">Selamat datang ke<br>Felo Asrama KPMBP</h1>
   <p class="ps">Kolej Profesional MARA Bandar Penawar</p>
-  <p class="pq">Sila pilih jenis pengguna</p>
   <div class="pc">
+   <p class="ptajuk">Maklumat asrama</p>
    <button type="button" class="po pel" id="pPel"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><span class="pt"><b>Pelajar &amp; Staf</b><small>Felo bertugas, jadual, peraturan, aduan dan klinik</small></span><span class="pa" aria-hidden="true">›</span></button>
-   <button type="button" class="po per" id="pPer"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h7"/></svg></span><span class="pt"><b>Peraturan</b><small>Peraturan asrama dan peraturan akademik</small></span><span class="pa" aria-hidden="true">›</span></button>
-   <a class="po pay" id="pBayar" href="https://bayar.maraeps.my/langkahpembayaran" target="_blank" rel="noopener"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span class="pt"><b>Pembayaran MARAeps</b><small>Langkah dan pautan bayaran Bayar@MARAeps</small></span><span class="pa" aria-hidden="true">›</span></a>
-   <div class="psq">
+   <p class="ptajuk">Perkhidmatan pelajar</p>
+   <div class="p4">
+   <div class="po kom akan"><span class="lk">Akan datang</span><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="pt"><b>Kompaun Saya</b><small>Semak dan bayar</small></span></div>
+   <div class="po ele akan"><span class="lk">Akan datang</span><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3.5a6 6 0 0 1-12 0zM12 17v4.5"/></svg></span><span class="pt"><b>Barang Elektrik</b><small>Daftar dan perbaharui</small></span></div>
+   <button type="button" class="po per" id="pPer"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h7"/></svg></span><span class="pt"><b>Peraturan</b><small>Asrama dan akademik</small></span><span class="pa" aria-hidden="true">›</span></button>
+   <a class="po pay" id="pBayar" href="https://bayar.maraeps.my/langkahpembayaran" target="_blank" rel="noopener"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span class="pt"><b>Bayar MARAeps</b><small>Langkah pembayaran</small></span><span class="pa" aria-hidden="true">›</span></a>
+   </div>
+   <p class="ptajuk">Akses khas</p>
+   <div class="p2">
    <a class="po fel" id="pFelo" href="felo/"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="pt"><b>Felo</b><small>Akses khas felo</small></span><span class="pa" aria-hidden="true">›</span></a>
    <button type="button" class="po adm" id="pAdmin"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="pt"><b>Admin</b><small>Kemas kini data</small></span><span class="pa" aria-hidden="true">›</span></button>
    </div>
@@ -1659,6 +1673,7 @@ V.utama=()=>{
   <div><h3 style="font-size:18px;margin-bottom:8px">Esok</h3>${ppl(t2).length?t2.felo.map((id,i)=>id?`<p style="margin:4px 0"><span class="mute">${ROLE[i].replace('Felo ','')}:</span> ${esc(nm(F(id)))}</p>`:'').join(''):'<p class="mute">Belum ada jadual.</p>'}
    <div class="quick" style="margin-top:16px">
     <a href="#aduan">${svg('tool')}Aduan kerosakan</a><a href="#klinik">${svg('plus')}Urusan klinik</a><a href="#kecemasan">${svg('phone')}Kecemasan</a><a href="#pulang">${svg('door')}Borang pulang bermalam awal</a>
+    <div class="akanq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Kompaun Saya<small>Akan datang</small></div><div class="akanq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3.5a6 6 0 0 1-12 0zM12 17v4.5"/></svg>Barang Elektrik<small>Akan datang</small></div>
    </div></div>
  </div></section>
  ${pushCard()}
@@ -1925,7 +1940,7 @@ $('#pAdmin').onclick=()=>{store.set('peranan','pelajar');tutupPilih();if(locatio
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 setInterval(()=>{const n=new Date(),k=(!wknd(n)&&!cutiNm(n)&&n.getHours()>=8&&n.getHours()<17)+'|'+(n.getHours()<8)+'|'+n.toDateString();if(window.__mod&&window.__mod!==k&&(location.hash.slice(1)||'utama')==='utama')render();window.__mod=k},60000);
-const APPV='2026-12-22a';
+const APPV='2026-12-26a';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
