@@ -3,7 +3,7 @@
   "kolej": "Kolej Profesional MARA Bandar Penawar",
   "singkatan": "KPMBP",
   "asrama": "Asrama Pelajar KPMBP",
-  "kemaskini": "2026-12-03",
+  "kemaskini": "2026-12-27",
   "contoh": false,
   "pinHash": "cc620f59a1cd67503b75cfd67e2751513d2c5fe277279c04823284f0cc2d55d7",
   "pinSalt": "7fb82f6acb6ea1ed19f1e553809b3a9b",
@@ -13,6 +13,15 @@
   "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395"
  },
  "pengumuman": [
+  {
+   "id": "p20261227gangguanair",
+   "tajuk": "MAKLUMAN FELO: GANGGUAN BEKALAN AIR DI ASRAMA",
+   "isi": "📢 **MAKLUMAN FELO ASRAMA** 📢\n🚱 **GANGGUAN BEKALAN AIR DI ASRAMA**\n━━━━━━━━━━━━━━━\n\nAssalamualaikum dan salam sejahtera kepada semua pelajar.\n\nUntuk makluman, bekalan air di asrama kini terganggu akibat **masalah pada tangki air asrama**.\n\n🛠️ **Dijangka selesai:**\nPaling cepat esok, **Isnin, 28 Disember 2026**\n\n━━━━━━━━━━━━━━━\n📌 **PERHATIAN SEMUA PELAJAR**\n\n🚻 Gunakan tandas di **aras lain** yang masih ada bekalan air.\n\n💧 Gunakan air secara **berjimat cermat** supaya cukup untuk semua.\n\n🕌 **Tandas di surau** boleh digunakan pada waktu berikut:\n* 🌙 Malam ini (Ahad, 27 Disember): sehingga jam **11.00 malam**\n* 🌅 Esok (Isnin, 28 Disember): **awal pagi**, untuk persiapan ke kelas\n\n🧼 Jaga **kebersihan** tandas yang digunakan dan hormati kawasan surau.\n\n✅ Patuhi **semua peraturan kolej** yang ditetapkan sepanjang tempoh ini.\n\n━━━━━━━━━━━━━━━\n🙏 Kami memohon maaf atas kesulitan yang dialami. Kerjasama dan kesabaran semua pelajar amat dihargai.\n\nTerima kasih.\n\n**Felo Asrama**\nKolej Profesional MARA Bandar Penawar",
+   "tahap": "penting",
+   "tarikh": "2026-12-27",
+   "tamat": "2027-01-02",
+   "pin": true
+  },
   {
    "id": "p20261217ketidakhadiran",
    "tajuk": "PROSEDUR KETIDAKHADIRAN KE KULIAH",
