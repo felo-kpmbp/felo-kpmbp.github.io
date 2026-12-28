@@ -3,7 +3,7 @@
   "kolej": "Kolej Profesional MARA Bandar Penawar",
   "singkatan": "KPMBP",
   "asrama": "Asrama Pelajar KPMBP",
-  "kemaskini": "2026-12-27",
+  "kemaskini": "2026-12-28",
   "contoh": false,
   "pinHash": "cc620f59a1cd67503b75cfd67e2751513d2c5fe277279c04823284f0cc2d55d7",
   "pinSalt": "7fb82f6acb6ea1ed19f1e553809b3a9b",
@@ -13,6 +13,15 @@
   "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395"
  },
  "pengumuman": [
+  {
+   "id": "p20261228daftarasrama",
+   "tajuk": "NOTIS PENDAFTARAN ASRAMA: TARIKH AKHIR 29 DISEMBER 2026",
+   "isi": "📢 **NOTIS PENDAFTARAN ASRAMA** 📢\n━━━━━━━━━━━━━━━\n\nAssalamualaikum dan salam sejahtera.\n\nPelajar yang masih **belum mendaftar asrama** diarahkan untuk menyelesaikan pendaftaran **selewat-lewatnya**:\n\n📅 **Tarikh:** Selasa, 29 Disember 2026\n🕗 **Masa:** 8.00 pagi hingga 5.00 petang *(Rehat: 1.00 hingga 2.00 petang)*\n📍 **Tempat:** Unit Asrama, Tingkat 1, Kafeteria\n\n━━━━━━━━━━━━━━━\n📌 **CARA MENDAFTAR**\n\n1️⃣ Hadir sendiri ke Unit Asrama.\n2️⃣ Tandatangani borang daftar asrama.\n3️⃣ Ambil kunci bilik.\n\n⚠️ Pelajar yang gagal mendaftar dalam tempoh ini **akan dikenakan tindakan tatatertib**.\n\n━━━━━━━━━━━━━━━\n📞 **PEGAWAI UNIT ASRAMA**\n\nJika tiada orang di pejabat atau anda ada masalah untuk hadir, sila hubungi:\n* Pn. Halimah: 016-9217603\n* En. Sufi: 017-7102351\n* En. Mohamad Rizuan: 013-7040211\n\nSekian, terima kasih.\n\n**Adam Muhammad Ihsan bin Mohd Shani**\nKetua Felo\nKolej Profesional MARA Bandar Penawar",
+   "tahap": "penting",
+   "tarikh": "2026-12-28",
+   "tamat": "2026-12-29",
+   "pin": true
+  },
   {
    "id": "p20261227kelasonline",
    "tajuk": "MAKLUMAN PENGURUSAN: KELAS SECARA DALAM TALIAN (28 DISEMBER 2026)",
