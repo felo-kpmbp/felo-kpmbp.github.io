@@ -3,7 +3,7 @@
   "kolej": "Kolej Profesional MARA Bandar Penawar",
   "singkatan": "KPMBP",
   "asrama": "Asrama Pelajar KPMBP",
-  "kemaskini": "2026-12-28",
+  "kemaskini": "2027-01-01",
   "contoh": false,
   "pinHash": "cc620f59a1cd67503b75cfd67e2751513d2c5fe277279c04823284f0cc2d55d7",
   "pinSalt": "7fb82f6acb6ea1ed19f1e553809b3a9b",
@@ -13,6 +13,15 @@
   "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395"
  },
  "pengumuman": [
+  {
+   "id": "jadual-2027-01",
+   "tajuk": "Jadual felo bertugas Januari 2027",
+   "isi": "Jadual felo bertugas Sesi 3 2026/2027 bagi bulan Januari sudah boleh dilihat di menu Jadual. Waktu bertugas: Isnin - Jumaat 5.00 petang - 7.59 pagi, Sabtu, Ahad dan cuti umum 24 jam.",
+   "tahap": "info",
+   "tarikh": "2027-01-01",
+   "tamat": "2027-01-08",
+   "pin": false
+  },
   {
    "id": "p20261228daftarasrama",
    "tajuk": "NOTIS PENDAFTARAN ASRAMA: TARIKH AKHIR 29 DISEMBER 2026",
@@ -910,6 +919,207 @@
     ],
     "catatan": ""
    }
+  ],
+  "2027-01": [
+   {
+    "felo": [
+     "F03",
+     "F10"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F10",
+     "F03"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F02",
+     "F08"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F10",
+     "F01"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F04",
+     "F13"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F09",
+     "F02"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F05",
+     "F09"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F11",
+     "F05"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F01",
+     "F11"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F13",
+     "F02"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F06",
+     "F09"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F09",
+     "F04"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F05",
+     "F12"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F08",
+     "F04"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F01",
+     "F10"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F12",
+     "F06"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F06",
+     "F09"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": "Cuti pertengahan semester"
+   },
+   {
+    "felo": [],
+    "catatan": "Cuti pertengahan semester"
+   },
+   {
+    "felo": [],
+    "catatan": "Cuti pertengahan semester"
+   },
+   {
+    "felo": [],
+    "catatan": "Cuti pertengahan semester"
+   },
+   {
+    "felo": [],
+    "catatan": "Cuti pertengahan semester"
+   },
+   {
+    "felo": [],
+    "catatan": "Tiada tugasan"
+   },
+   {
+    "felo": [
+     "F08",
+     "F03"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F04",
+     "F12"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F13",
+     "F05"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F02",
+     "F13"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F12",
+     "F06"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F05",
+     "F08"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F11",
+     "F01"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F03",
+     "F11"
+    ],
+    "catatan": ""
+   }
   ]
  },
  "pautan": {
@@ -1369,7 +1579,8 @@
  ],
  "sesiBulan": {
   "2026-11": "Sesi 2 2026/2027",
-  "2026-12": "Sesi 3 2026/2027"
+  "2026-12": "Sesi 3 2026/2027",
+  "2027-01": "Sesi 3 2026/2027"
  },
  "sumberPeraturan": "Peraturan Asrama dan Kawasan Kolej KPMBP, Unit Felo dan Unit Asrama (kemas kini 30 November 2026), dan Buku Peraturan Tatatertib Siswa Kolej Profesional MARA & Kolej MARA 2023. Jika berlaku percanggahan, Buku Peraturan Tatatertib Siswa diguna pakai.",
  "hadMasa": [
@@ -1448,25 +1659,85 @@
   "borang/hal/p-1.jpg"
  ],
  "cutiUmum": [
-  {"t": "2026-12-25", "nama": "Hari Krismas"},
-  {"t": "2027-01-22", "nama": "Thaipusam"},
-  {"t": "2027-02-06", "nama": "Tahun Baru Cina"},
-  {"t": "2027-02-07", "nama": "Tahun Baru Cina (hari kedua)"},
-  {"t": "2027-02-08", "nama": "Awal Ramadan / cuti Tahun Baru Cina"},
-  {"t": "2027-03-10", "nama": "Hari Raya Aidilfitri"},
-  {"t": "2027-03-11", "nama": "Hari Raya Aidilfitri (hari kedua)"},
-  {"t": "2027-03-23", "nama": "Hari Keputeraan Sultan Johor"},
-  {"t": "2027-05-01", "nama": "Hari Pekerja"},
-  {"t": "2027-05-17", "nama": "Hari Raya Aidiladha"},
-  {"t": "2027-05-20", "nama": "Hari Wesak"},
-  {"t": "2027-06-06", "nama": "Awal Muharram"},
-  {"t": "2027-06-07", "nama": "Hari Keputeraan YDP Agong / cuti Awal Muharram"},
-  {"t": "2027-07-10", "nama": "Hari Hol Almarhum Sultan Iskandar"},
-  {"t": "2027-08-15", "nama": "Maulidur Rasul"},
-  {"t": "2027-08-16", "nama": "Cuti Maulidur Rasul"},
-  {"t": "2027-08-31", "nama": "Hari Kebangsaan"},
-  {"t": "2027-09-16", "nama": "Hari Malaysia"},
-  {"t": "2027-10-28", "nama": "Deepavali"},
-  {"t": "2027-12-25", "nama": "Hari Krismas"}
+  {
+   "t": "2026-12-25",
+   "nama": "Hari Krismas"
+  },
+  {
+   "t": "2027-01-22",
+   "nama": "Hari Thaipusam"
+  },
+  {
+   "t": "2027-02-06",
+   "nama": "Tahun Baru Cina"
+  },
+  {
+   "t": "2027-02-07",
+   "nama": "Tahun Baru Cina (hari kedua)"
+  },
+  {
+   "t": "2027-02-08",
+   "nama": "Awal Ramadan / cuti Tahun Baru Cina"
+  },
+  {
+   "t": "2027-03-10",
+   "nama": "Hari Raya Aidilfitri"
+  },
+  {
+   "t": "2027-03-11",
+   "nama": "Hari Raya Aidilfitri (hari kedua)"
+  },
+  {
+   "t": "2027-03-23",
+   "nama": "Hari Keputeraan Sultan Johor"
+  },
+  {
+   "t": "2027-05-01",
+   "nama": "Hari Pekerja"
+  },
+  {
+   "t": "2027-05-17",
+   "nama": "Hari Raya Aidiladha"
+  },
+  {
+   "t": "2027-05-20",
+   "nama": "Hari Wesak"
+  },
+  {
+   "t": "2027-06-06",
+   "nama": "Awal Muharram"
+  },
+  {
+   "t": "2027-06-07",
+   "nama": "Hari Keputeraan YDP Agong / cuti Awal Muharram"
+  },
+  {
+   "t": "2027-07-10",
+   "nama": "Hari Hol Almarhum Sultan Iskandar"
+  },
+  {
+   "t": "2027-08-15",
+   "nama": "Maulidur Rasul"
+  },
+  {
+   "t": "2027-08-16",
+   "nama": "Cuti Maulidur Rasul"
+  },
+  {
+   "t": "2027-08-31",
+   "nama": "Hari Kebangsaan"
+  },
+  {
+   "t": "2027-09-16",
+   "nama": "Hari Malaysia"
+  },
+  {
+   "t": "2027-10-28",
+   "nama": "Deepavali"
+  },
+  {
+   "t": "2027-12-25",
+   "nama": "Hari Krismas"
+  }
  ]
 }
